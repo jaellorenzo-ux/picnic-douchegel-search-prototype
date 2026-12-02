@@ -17,10 +17,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Expand static site
+      - name: Expand updated static site
         run: |
           mkdir -p public
-          tar -xzf picnic-douchegel-github-pages.tar.gz -C public
+          test "$(find . -maxdepth 1 -name 'site-part-0*' | wc -l)" -eq 9
+          cat site-part-0* > site.tar.gz
+          echo '5d7763fff6c09f9cd94ddc89da2097429a32483532f5f0b061b4c2d491c7a691  site.tar.gz' | sha256sum --check
+          tar -xzf site.tar.gz -C public
           test -f public/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
